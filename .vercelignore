@@ -1,0 +1,7 @@
+.inspection
+incoming
+test-results
+screenshots
+*.log
+*.zip
+.env*

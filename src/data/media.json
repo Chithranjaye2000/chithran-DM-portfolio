@@ -1,0 +1,205 @@
+{
+  "art": {
+    "crystal-ball": {
+      "src": "/media/crystal-ball-0514f6c7c0c3.webp",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "/media/crystal-ball-sm-0d405ce89f36.webp"
+    },
+    "vitamin-c": {
+      "src": "/media/vitamin-c-c0b3ccd7ebdc.webp",
+      "width": 1080,
+      "height": 1350,
+      "thumb": "/media/vitamin-c-sm-96b823e8850f.webp"
+    },
+    "lavender": {
+      "src": "/media/lavender-0b081cb01571.webp",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "/media/lavender-sm-9adca86bd36f.webp"
+    },
+    "dexe": {
+      "src": "/media/dexe-485d0509bf67.webp",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "/media/dexe-sm-765a8e2bca76.webp"
+    },
+    "mists": {
+      "src": "/media/mists-4fd80be7f1b6.webp",
+      "width": 1080,
+      "height": 1350,
+      "thumb": "/media/mists-sm-f5b6e5f82b43.webp"
+    },
+    "vatika": {
+      "src": "/media/vatika-20bf6a626abd.webp",
+      "width": 1280,
+      "height": 1600,
+      "thumb": "/media/vatika-sm-ee11d5a838a6.webp"
+    },
+    "gold": {
+      "src": "/media/gold-2ee77328fc9c.webp",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "/media/gold-sm-1c72d6db8897.webp"
+    },
+    "wax-strips": {
+      "src": "/media/wax-strips-3e637d8cb958.webp",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "/media/wax-strips-sm-fb8c2fa88811.webp"
+    },
+    "color": {
+      "src": "/media/color-854e2339f9ce.webp",
+      "width": 1280,
+      "height": 1600,
+      "thumb": "/media/color-sm-c854fd91a7a2.webp"
+    },
+    "foot-cream": {
+      "src": "/media/foot-cream-838f3500f991.webp",
+      "width": 1080,
+      "height": 1350,
+      "thumb": "/media/foot-cream-sm-11bbacc0b8c6.webp"
+    },
+    "hair-mask": {
+      "src": "/media/hair-mask-a25ba64ce8b1.webp",
+      "width": 1280,
+      "height": 1600,
+      "thumb": "/media/hair-mask-sm-39afdb5049f2.webp"
+    },
+    "curls": {
+      "src": "/media/curls-9b165eef765a.webp",
+      "width": 1414,
+      "height": 1862,
+      "thumb": "/media/curls-sm-ea2628647a5b.webp"
+    },
+    "trimmer": {
+      "src": "/media/trimmer-8170e72799dd.webp",
+      "width": 825,
+      "height": 1024,
+      "thumb": "/media/trimmer-sm-c47c5af13045.webp"
+    },
+    "collaboration": {
+      "src": "/media/collaboration-c8ba2bb6af0b.webp",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "/media/collaboration-sm-860231fbb0db.webp"
+    }
+  },
+  "clips": {
+    "wahl": {
+      "src": "/media/wahl-968c37ecafd8.mp4",
+      "poster": "/media/wahl-4b71f9692549.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 10.03
+    },
+    "fancy-plaza": {
+      "src": "/media/fancy-plaza-b19a92170326.mp4",
+      "poster": "/media/fancy-plaza-10dfe4bd2300.webp",
+      "width": 606,
+      "height": 1080,
+      "duration": 46.49
+    },
+    "serum": {
+      "src": "/media/serum-5f8e8f614ef8.mp4",
+      "poster": "/media/serum-b4c4df51cc49.webp",
+      "width": 720,
+      "height": 1280,
+      "duration": 8
+    }
+  },
+  "certificates": {
+    "generative-ai-for-everyone": {
+      "src": "/media/generative-ai-for-everyone-c9cd9d3ec67a.webp",
+      "width": 1754,
+      "height": 1218
+    },
+    "power-bi-for-beginners": {
+      "src": "/media/power-bi-for-beginners-a566c09b3e61.webp",
+      "width": 1754,
+      "height": 1241
+    },
+    "prompt-engineering-github-copilot": {
+      "src": "/media/prompt-engineering-github-copilot-2942d5f2a1fb.webp",
+      "width": 1754,
+      "height": 1241
+    },
+    "project-communication-stakeholder-management": {
+      "src": "/media/project-communication-stakeholder-management-b946e6e2a386.webp",
+      "width": 2007,
+      "height": 1551
+    },
+    "agile-project-management": {
+      "src": "/media/agile-project-management-a6329f1334c2.webp",
+      "width": 2007,
+      "height": 1551
+    }
+  },
+  "technical": {
+    "10": {
+      "src": "/media/slt-10-831e11893ac3.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "11": {
+      "src": "/media/slt-11-d125ac99410a.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "12": {
+      "src": "/media/slt-12-f4004cccda19.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "01": {
+      "src": "/media/slt-01-a1413927d954.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "02": {
+      "src": "/media/slt-02-c3315664a217.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "03": {
+      "src": "/media/slt-03-2c0444ea78e8.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "04": {
+      "src": "/media/slt-04-515edccfe67e.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "05": {
+      "src": "/media/slt-05-0ad9a0382050.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "06": {
+      "src": "/media/slt-06-a1be5f597ac4.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "07": {
+      "src": "/media/slt-07-9e947b327f48.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "08": {
+      "src": "/media/slt-08-8a374d03407b.webp",
+      "width": 1365,
+      "height": 767
+    },
+    "09": {
+      "src": "/media/slt-09-bb40eb52db5f.webp",
+      "width": 1365,
+      "height": 767
+    }
+  },
+  "portrait": {
+    "src": "/media/chithran-6c5af0c3ca37.webp",
+    "width": 663,
+    "height": 976
+  }
+}
