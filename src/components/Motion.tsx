@@ -23,7 +23,7 @@ function stopped() {
 export function useStopped() {
   return useSyncExternalStore(subscribe, stopped, () => true);
 }
-export function useInView<T extends HTMLElement>() {
+export function useInView<T extends HTMLElement>(ancestor?: string) {
   const ref = useRef<T>(null);
   const [visible, set] = useState(false);
   useEffect(() => {
@@ -35,13 +35,13 @@ export function useInView<T extends HTMLElement>() {
       shown = e.isIntersecting;
       update();
     });
-    observer.observe(el);
+    observer.observe(ancestor ? (el.closest(ancestor) ?? el) : el);
     document.addEventListener("visibilitychange", update);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
     };
-  }, []);
+  }, [ancestor]);
   return { ref, visible };
 }
 export function Header() {
@@ -134,20 +134,61 @@ export function Header() {
     </header>
   );
 }
+const delays = { typing: 78, holding: 2000, deleting: 36, waiting: 350 };
+type Typewriter = {
+  index: number;
+  length: number;
+  phase: keyof typeof delays;
+};
+
+function advanceRole({ index, length, phase }: Typewriter): Typewriter {
+  if (phase === "waiting") {
+    return { index: (index + 1) % roles.length, length: 1, phase: "typing" };
+  }
+  if (phase === "typing") {
+    return {
+      index,
+      length: length + 1,
+      phase: length + 1 === roles[index].length ? "holding" : "typing",
+    };
+  }
+  // The first deletion ends the hold. The last one starts the blank pause.
+  return {
+    index,
+    length: length - 1,
+    phase: length === 1 ? "waiting" : "deleting",
+  };
+}
+
 export function Role() {
   const stopped = useStopped(),
-    { ref, visible } = useInView<HTMLParagraphElement>();
-  const [index, change] = useState(0);
+    { ref, visible } = useInView<HTMLParagraphElement>("#home");
+  const [step, setStep] = useState<Typewriter>({
+    index: roles.indexOf("Digital Marketer"),
+    length: 0,
+    phase: "typing",
+  });
+  const remaining = useRef<number | null>(null);
   useEffect(() => {
     if (stopped || !visible) return;
-    const id = setInterval(() => change((i) => (i + 1) % roles.length), 4300);
-    return () => clearInterval(id);
-  }, [stopped, visible]);
+    const delay = remaining.current ?? delays[step.phase];
+    const due = performance.now() + delay;
+    let pending = true;
+    const id = window.setTimeout(() => {
+      pending = false;
+      remaining.current = null;
+      setStep(advanceRole);
+    }, delay);
+    return () => {
+      window.clearTimeout(id);
+      if (pending) remaining.current = Math.max(0, due - performance.now());
+    };
+  }, [step, stopped, visible]);
   return (
     <p ref={ref} className="role">
-      <span className="sr-only">{person.title}</span>
-      <span key={index} aria-hidden>
-        {roles[stopped ? 0 : index]}
+      <span className="role-static">{person.title}</span>
+      <span className="role-typed" data-phase={step.phase} aria-hidden>
+        {roles[step.index].slice(0, step.length)}
       </span>
     </p>
   );
@@ -165,20 +206,29 @@ export function Motion() {
             ],
             { duration: 680, easing: "ease-out" },
           );
-          document.querySelectorAll(".name-letter").forEach((letter, i) =>
-            letter.animate(
-              [
-                { opacity: 0.05, transform: "translateY(.3em)" },
-                { opacity: 1, transform: "translateY(0)" },
-              ],
-              {
-                duration: 510,
-                delay: 18 * i,
-                easing: "ease-out",
-                fill: "backwards",
-              },
-            ),
+          // A transformed letter needs its own slice of the line's gradient
+          // until it can rejoin the shared text mask after the entrance.
+          const letters = Array.from(
+            document.querySelectorAll<HTMLElement>(".name-letter"),
+            (letter) => ({
+              letter,
+              width: letter.parentElement!.offsetWidth,
+              left: letter.offsetLeft,
+            }),
           );
+          letters.forEach(({ letter, width, left }, i) => {
+            letter.style.setProperty("--line-width", width + "px");
+            letter.style.setProperty("--letter-x", -left + "px");
+            letter.style.setProperty("--delay", 18 * i + "ms");
+            letter.toggleAttribute("data-enter", true);
+            const finish = () => {
+              letter.removeAttribute("data-enter");
+              letter.removeEventListener("animationend", finish);
+              letter.removeEventListener("animationcancel", finish);
+            };
+            letter.addEventListener("animationend", finish);
+            letter.addEventListener("animationcancel", finish);
+          });
           sessionStorage.setItem("cj-entered", "1");
         }
       } catch {}

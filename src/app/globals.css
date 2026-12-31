@@ -233,8 +233,8 @@ svg {
   display: flex;
   align-items: center;
   position: relative;
-  min-height: clamp(max(735px, 58vw), 100svh, 73vw);
-  padding-block: clamp(140px, 10vw, 190px) clamp(75px, 6vw, 112px);
+  min-height: clamp(max(710px, 54vw), 100svh, 73vw);
+  padding-block: clamp(132px, 10vw, 190px) clamp(68px, 6vw, 112px);
 }
 .hero-text {
   width: 55%;
@@ -290,51 +290,120 @@ h4 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(74px, 7.45vw, 134px);
+  font-size: clamp(74px, 7.7vw, 138px);
   font-weight: 700;
   letter-spacing: -0.055em;
-  line-height: 0.99;
+  line-height: 1;
   margin: clamp(20px, 1.6vw, 30px) 0 0 -0.055em;
 }
 .name-line {
+  --ink-scale: 1.12;
+  --ink: linear-gradient(108deg, #fff 14%, #f4eeff 42%, #fff 65%, #e4f5ff);
+  --reflection: #e9d5ff;
+  position: relative;
   display: block;
   width: fit-content;
-  padding-right: 0.055em;
+  white-space: nowrap;
+  padding: 0 0.055em 0.24em 0;
+  margin-bottom: -0.24em;
+  color: transparent;
+  background-image:
+    linear-gradient(
+      111deg,
+      transparent 37%,
+      var(--reflection) 46%,
+      #ffffffb0 49%,
+      #d9f5ff9c 50%,
+      transparent 56%
+    ),
+    var(--ink);
+  background-size:
+    310% 100%,
+    calc(100% * var(--ink-scale)) 100%;
+  background-position:
+    100% 0,
+    0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: name-light 7.2s ease-in-out 0.85s infinite;
 }
-.name-line:last-child,
+.name-line:last-child {
+  --ink: linear-gradient(
+    105deg,
+    #c084fc,
+    #ae53ff 21%,
+    #8b5cf6 40%,
+    #6366ff 54%,
+    #3593ff 70%,
+    #00d9ff 89%
+  );
+  --reflection: #d0baff57;
+  animation-delay: 1.03s;
+}
+.name-letter {
+  display: inline-block;
+  padding: 0 0.055em 0.24em 0;
+  margin: 0 -0.055em -0.24em 0;
+  background-size: calc(var(--line-width) * var(--ink-scale)) 100%;
+  background-position-x: var(--letter-x);
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.name-letter[data-enter] {
+  animation: name-enter 510ms ease-out var(--delay) backwards;
+}
 .gradient {
   color: transparent;
   background: var(--gradient);
   background-clip: text;
   -webkit-background-clip: text;
 }
-.name-line:last-child {
-  padding-bottom: 0.16em;
-  margin-bottom: -0.14em;
-}
-.name-letter {
-  display: inline;
-}
 .role {
-  margin-top: clamp(24px, 2.15vw, 44px);
+  display: grid;
+  margin-top: clamp(25px, 2.3vw, 44px);
   font-size: clamp(23px, 2.03vw, 36px);
   font-family: var(--display);
   letter-spacing: -0.04em;
   line-height: 1.25;
   font-weight: 550;
 }
-.role span[aria-hidden] {
-  animation: rise 0.48s ease-out;
+.role > span {
+  grid-area: 1 / 1;
 }
-.role:after {
+/* The accessible title also reserves space for the longest role. */
+.role-static {
+  opacity: 0;
+  user-select: none;
+  padding-right: 0.25em;
+}
+.role-typed {
+  justify-self: start;
+  white-space: pre;
+  position: relative;
+}
+.role-typed:after {
   content: "";
-  display: inline-block;
+  position: absolute;
+  top: 0.2em;
+  left: calc(100% + 0.1em);
   width: 2px;
-  height: 0.88em;
-  margin-left: 0.27em;
-  vertical-align: -0.075em;
+  height: 0.84em;
+  border-radius: 2px;
   background: var(--cyan);
-  animation: blink 1.2s steps(2) infinite;
+  box-shadow: 0 0 8px #00d9ff99;
+}
+.role-typed:is([data-phase="holding"], [data-phase="waiting"]):after {
+  animation: blink 1.2s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .role-static {
+    opacity: 1;
+    user-select: auto;
+  }
+  .role-typed {
+    display: none;
+  }
 }
 .intro {
   margin-top: clamp(14px, 1.15vw, 24px);
@@ -427,9 +496,10 @@ h1 {
 }
 .aura {
   background:
-    radial-gradient(ellipse 22% 42% at 68% 53%, #6306d066, transparent 95%),
-    radial-gradient(ellipse 24% 42% at 87% 52%, #0058b679, transparent 98%),
-    radial-gradient(ellipse 30% 19% at 65% 77%, #2e047663, transparent);
+    radial-gradient(ellipse 17% 31% at 70% 49%, #8134ee5c, transparent),
+    radial-gradient(ellipse 29% 45% at 66% 54%, #5106aa54, transparent),
+    radial-gradient(ellipse 24% 41% at 86% 49%, #00479a70, transparent),
+    radial-gradient(ellipse 29% 16% at 70% 77%, #26075a63, transparent);
 }
 .ribbon {
   background: url(/filaments.webp) center/100% 100% no-repeat;
@@ -439,20 +509,19 @@ h1 {
   transition: transform 1.3s ease-out;
   animation: ribbon-drift 7s ease-in-out infinite alternate;
 }
-#home[data-offscreen] .ribbon,
-#home[data-offscreen] .role:after,
-#home[data-offscreen] .scroll svg {
+#home[data-offscreen] *,
+#home[data-offscreen] *:after {
   animation-play-state: paused;
 }
 .portrait {
   position: absolute;
-  bottom: -2%;
-  left: 74.5%;
-  height: 85%;
+  bottom: 10.5%;
+  left: 74%;
+  height: 64%;
   aspect-ratio: 663/976;
   transform: translateX(-47%);
   mask-image:
-    linear-gradient(black 67%, #000c 77%, transparent 97%),
+    linear-gradient(black 67%, #000c 77%, #0003 91%, transparent 99%),
     linear-gradient(90deg, transparent, black 3%, black 96%, transparent);
   mask-composite: intersect;
 }
@@ -472,28 +541,47 @@ h1 {
     #5981ff 58%,
     #03cfff
   );
-  transform: scale(1.006);
-  opacity: 0.68;
+  transform: scale(1.004);
+  opacity: 0.46;
 }
 .portrait img {
-  filter: drop-shadow(-5px 1px 10px #9f31ffad)
-    drop-shadow(8px 0px 15px #0091ff75);
+  filter: drop-shadow(3px -1px 4px #55baff6b) drop-shadow(-5px 0 13px #9633ff80)
+    drop-shadow(10px 16px 18px #03011299);
 }
 .accent {
   position: absolute;
-  left: 52%;
-  top: 24%;
-  width: min(8.5vw, 153px);
-  aspect-ratio: 1;
-  transform: translate(calc(var(--px, 0) * 29px), calc(var(--py, 0) * 34px));
+  inset: 18% 4% 16% 49%;
+  transform: translate(calc(var(--px, 0) * 24px), calc(var(--py, 0) * 28px));
   transition: transform 0.8s ease-out;
-  filter: drop-shadow(0 12px 26px #772eff66);
+}
+.motes {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 2px at 5% 39%, #e8ceff, transparent),
+    radial-gradient(circle 4px at 5% 39%, #9635ffa8, transparent),
+    radial-gradient(circle 2px at 24% 28%, #cd9fff, transparent),
+    radial-gradient(circle 2px at 32% 7%, #9674ff, transparent),
+    radial-gradient(circle 1.5px at 70% 11%, #abccff, transparent),
+    radial-gradient(circle 2px at 80% 41%, #8ceaff, transparent),
+    radial-gradient(circle 3px at 96% 53%, #60ceffbd, transparent),
+    radial-gradient(circle 2px at 20% 90%, #c8adff, transparent),
+    radial-gradient(circle 3px at 25% 61%, #a861ff, transparent);
+  animation: drift 9s ease-in-out -3s infinite alternate;
+}
+.ring-fallback,
+.sphere-fallback,
+.cube-fallback {
+  position: absolute;
+  aspect-ratio: 1;
+  animation: drift 3.6s ease-in-out infinite alternate;
 }
 .ring-fallback {
-  position: absolute;
-  inset: 5% 19%;
+  left: 8%;
+  top: 10%;
+  width: 15%;
   border-radius: 100%;
-  transform: rotate(39deg);
+  transform: rotate(39deg) scaleX(0.74);
   background: conic-gradient(
     #8adfff,
     #4942e7 7%,
@@ -512,6 +600,36 @@ h1 {
     inset 2px -2px 5px #d3a3ff,
     inset -4px 2px 10px #2c1395;
 }
+.sphere-fallback {
+  top: 20%;
+  right: 10%;
+  width: 9%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 22% 14% at 31% 19%, #efffff, transparent),
+    radial-gradient(circle at 62% 68%, #07246344 32%, #3374ffb5 68%, #97f5ff);
+  box-shadow:
+    inset 1px 1px 3px #c5eeff,
+    inset -2px -4px 6px #24adff,
+    inset 6px -4px 11px #6242ff99,
+    0 4px 22px #0077ff3d;
+  animation-duration: 4.3s;
+  animation-delay: -2s;
+}
+.cube-fallback {
+  left: 10%;
+  bottom: 11%;
+  width: 7%;
+  border-radius: 15%;
+  transform: rotate(24deg) skew(-6deg, -5deg);
+  background: linear-gradient(45deg, #772ced88, #42169e30, #9faeff88);
+  box-shadow:
+    inset -2px -1px 4px #48b9ff,
+    inset 2px 2px 5px #d5bcff,
+    inset -7px -8px 2px #6856fd50,
+    0 0 18px #7039ff42;
+  animation-delay: -1s;
+}
 .ring-fallback:after {
   content: "";
   position: absolute;
@@ -527,8 +645,8 @@ h1 {
   align-items: center;
   gap: 14px;
   position: absolute;
-  bottom: 16%;
-  right: 7.3%;
+  bottom: 17.5%;
+  right: 8%;
   padding: 15px 20px 15px 15px;
   pointer-events: auto;
   border-radius: 22px;
@@ -602,10 +720,35 @@ h1 {
     opacity: 0;
   }
 }
-@keyframes rise {
+@keyframes name-enter {
+  from,
+  to {
+    background-image: var(--ink);
+  }
   from {
-    opacity: 0;
-    filter: blur(4px);
+    opacity: 0.05;
+    transform: translateY(0.3em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes name-light {
+  0% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  52% {
+    background-position:
+      0 0,
+      100% 0;
+  }
+  100% {
+    background-position:
+      0 0,
+      0 0;
   }
 }
 @keyframes ribbon-drift {
@@ -614,6 +757,14 @@ h1 {
   }
   to {
     translate: 0 -0.9%;
+  }
+}
+@keyframes drift {
+  from {
+    translate: -2px 6px;
+  }
+  to {
+    translate: 3px -7px;
   }
 }
 @keyframes float {
@@ -694,25 +845,16 @@ h1 {
     min-height: clamp(735px, 94svh, 840px);
   }
   .portrait {
-    height: 78%;
-    max-width: 46%;
-    left: 76%;
-    object-fit: contain;
-  }
-  .portrait img {
-    object-fit: contain;
-    object-position: bottom;
-  }
-  .edge {
-    mask-size: contain;
-    mask-repeat: no-repeat;
-    mask-position: bottom;
+    height: 58.5%;
+    left: 75.5%;
+    bottom: 13%;
   }
   .video-badge {
     right: 5%;
   }
   .accent {
-    top: 20%;
+    left: 51%;
+    right: 1%;
   }
 }
 @media (max-width: 960px) {
@@ -776,14 +918,10 @@ h1 {
     right: 3%;
     padding: 10px 14px;
     gap: 9px;
-    bottom: 18%;
+    bottom: 17%;
   }
   .portrait {
-    bottom: 4%;
-    left: 76%;
-  }
-  .accent {
-    top: 23%;
+    height: 57.5%;
   }
 }
 @media (max-width: 749px) {
@@ -815,7 +953,7 @@ h1 {
   .hero-inner {
     display: block;
     min-height: 0;
-    padding: 116px 0 0;
+    padding: 104px 0 0;
   }
   .hero-text {
     width: 100%;
@@ -865,13 +1003,12 @@ h1 {
     position: relative;
     inset: auto;
     margin: 0 -6.82%;
-    height: min(116vw, 630px);
+    height: min(94vw, 510px);
   }
   .portrait {
-    left: 49%;
-    bottom: -1%;
-    max-width: none;
-    height: 99%;
+    left: 48%;
+    bottom: 2%;
+    height: 92%;
   }
   .aura {
     background:
@@ -884,16 +1021,20 @@ h1 {
     height: 97%;
   }
   .accent {
-    left: 11%;
-    top: 13%;
-    width: 15vw;
+    inset: 6% 2% 10%;
+  }
+  .sphere-fallback {
+    top: 27%;
+  }
+  .cube-fallback {
+    display: none;
   }
   .scroll {
     display: none;
   }
   .video-badge {
-    bottom: 12%;
-    right: 6%;
+    bottom: 10%;
+    right: max(64px, 12%);
     border-radius: 16px;
   }
   .video-badge strong {
@@ -905,9 +1046,6 @@ h1 {
   .motion-toggle {
     right: 12px;
     bottom: 13px;
-  }
-  .video-badge {
-    right: 12%;
   }
 }
 @media (max-width: 420px) {
