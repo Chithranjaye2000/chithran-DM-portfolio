@@ -295,11 +295,26 @@ h1 {
   letter-spacing: -0.055em;
   line-height: 1;
   margin: clamp(20px, 1.6vw, 30px) 0 0 -0.055em;
+  filter: drop-shadow(0 0 0.09em #8756ff35) drop-shadow(0 0 0.2em #219eff1a);
 }
 .name-line {
-  --ink-scale: 1.12;
-  --ink: linear-gradient(108deg, #fff 14%, #f4eeff 42%, #fff 65%, #e4f5ff);
-  --reflection: #e9d5ff;
+  --ink-scale: 2;
+  --purple-ink: #d590ff;
+  --violet-ink: #a78bff;
+  --blue-ink: #679aff;
+  --cyan-ink: #53edff;
+  --ink: linear-gradient(
+    90deg,
+    var(--purple-ink),
+    var(--violet-ink) 16%,
+    var(--blue-ink) 31%,
+    var(--cyan-ink) 46%,
+    #a4f6ff 50%,
+    var(--cyan-ink) 54%,
+    var(--blue-ink) 69%,
+    var(--violet-ink) 84%,
+    var(--purple-ink)
+  );
   position: relative;
   display: block;
   width: fit-content;
@@ -307,37 +322,17 @@ h1 {
   padding: 0 0.055em 0.24em 0;
   margin-bottom: -0.24em;
   color: transparent;
-  background-image:
-    linear-gradient(
-      111deg,
-      transparent 37%,
-      var(--reflection) 46%,
-      #ffffffb0 49%,
-      #d9f5ff9c 50%,
-      transparent 56%
-    ),
-    var(--ink);
-  background-size:
-    310% 100%,
-    calc(100% * var(--ink-scale)) 100%;
-  background-position:
-    100% 0,
-    0 0;
+  background-image: var(--ink);
+  background-size: calc(100% * var(--ink-scale)) 100%;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: name-light 7.2s ease-in-out 0.85s infinite;
+  animation: name-light 7.2s linear 0.85s infinite;
 }
 .name-line:last-child {
-  --ink: linear-gradient(
-    105deg,
-    #c084fc,
-    #ae53ff 21%,
-    #8b5cf6 40%,
-    #6366ff 54%,
-    #3593ff 70%,
-    #00d9ff 89%
-  );
-  --reflection: #d0baff57;
+  --purple-ink: #c25bff;
+  --violet-ink: #8d60ff;
+  --blue-ink: #408aff;
+  --cyan-ink: #00d9ff;
   animation-delay: 1.03s;
 }
 .name-letter {
@@ -519,7 +514,7 @@ h1 {
   left: 74%;
   height: 64%;
   aspect-ratio: 663/976;
-  transform: translateX(-47%);
+  transform: translateX(-39%);
   mask-image:
     linear-gradient(black 67%, #000c 77%, #0003 91%, transparent 99%),
     linear-gradient(90deg, transparent, black 3%, black 96%, transparent);
@@ -735,20 +730,9 @@ h1 {
   }
 }
 @keyframes name-light {
-  0% {
-    background-position:
-      100% 0,
-      0 0;
-  }
-  52% {
-    background-position:
-      0 0,
-      100% 0;
-  }
-  100% {
-    background-position:
-      0 0,
-      0 0;
+  /* With a double-width tile, -200% moves it one full repeat to the right. */
+  to {
+    background-position: -200% 0;
   }
 }
 @keyframes ribbon-drift {
@@ -1009,6 +993,7 @@ h1 {
     left: 48%;
     bottom: 6%;
     height: 92%;
+    transform: translateX(-47%);
   }
   .aura {
     background:
