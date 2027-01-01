@@ -295,21 +295,23 @@ h1 {
   letter-spacing: -0.055em;
   line-height: 1;
   margin: clamp(20px, 1.6vw, 30px) 0 0 -0.055em;
-  filter: drop-shadow(0 0 0.09em #8756ff35) drop-shadow(0 0 0.2em #219eff1a);
+  /* Cast the shadows behind the clipped gradient so the fill stays sharp. */
+  filter: drop-shadow(0 0.025em 0.022em #02010cbd)
+    drop-shadow(0 0 0.07em #905aff38) drop-shadow(0 0 0.16em #209eff1c);
 }
 .name-line {
   --ink-scale: 2;
-  --purple-ink: #d590ff;
-  --violet-ink: #a78bff;
-  --blue-ink: #679aff;
-  --cyan-ink: #53edff;
+  --purple-ink: #ecb5ff;
+  --violet-ink: #c6afff;
+  --blue-ink: #8bc5ff;
+  --cyan-ink: #7afaff;
   --ink: linear-gradient(
     90deg,
     var(--purple-ink),
     var(--violet-ink) 16%,
     var(--blue-ink) 31%,
     var(--cyan-ink) 46%,
-    #a4f6ff 50%,
+    #deffff 50%,
     var(--cyan-ink) 54%,
     var(--blue-ink) 69%,
     var(--violet-ink) 84%,
@@ -329,10 +331,10 @@ h1 {
   animation: name-light 7.2s linear 0.85s infinite;
 }
 .name-line:last-child {
-  --purple-ink: #c25bff;
-  --violet-ink: #8d60ff;
-  --blue-ink: #408aff;
-  --cyan-ink: #00d9ff;
+  --purple-ink: #db85ff;
+  --violet-ink: #af8bff;
+  --blue-ink: #55aeff;
+  --cyan-ink: #19eeff;
   animation-delay: 1.03s;
 }
 .name-letter {
