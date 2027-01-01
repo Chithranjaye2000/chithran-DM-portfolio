@@ -296,26 +296,26 @@ h1 {
   line-height: 1;
   margin: clamp(20px, 1.6vw, 30px) 0 0 -0.055em;
   /* Cast the shadows behind the clipped gradient so the fill stays sharp. */
-  filter: drop-shadow(0 0.025em 0.022em #02010cbd)
-    drop-shadow(0 0 0.07em #905aff38) drop-shadow(0 0 0.16em #209eff1c);
+  filter: drop-shadow(0 0.025em 0.022em #000812bd)
+    drop-shadow(0 0 0.07em #168aff40) drop-shadow(0 0 0.16em #00cfff1c);
 }
 .name-line {
   --ink-scale: 2;
-  --purple-ink: #ecb5ff;
-  --violet-ink: #c6afff;
-  --blue-ink: #8bc5ff;
-  --cyan-ink: #7afaff;
+  --blue-ink: #60aaff;
+  --azure-ink: #45c5ff;
+  --cyan-ink: #67eeff;
+  --ice-ink: #b8f5ff;
   --ink: linear-gradient(
     90deg,
-    var(--purple-ink),
-    var(--violet-ink) 16%,
-    var(--blue-ink) 31%,
-    var(--cyan-ink) 46%,
-    #deffff 50%,
-    var(--cyan-ink) 54%,
-    var(--blue-ink) 69%,
-    var(--violet-ink) 84%,
-    var(--purple-ink)
+    var(--blue-ink),
+    var(--azure-ink) 16%,
+    var(--cyan-ink) 31%,
+    var(--ice-ink) 46%,
+    #e0fbff 50%,
+    var(--ice-ink) 54%,
+    var(--cyan-ink) 69%,
+    var(--azure-ink) 84%,
+    var(--blue-ink)
   );
   position: relative;
   display: block;
@@ -331,10 +331,10 @@ h1 {
   animation: name-light 7.2s linear 0.85s infinite;
 }
 .name-line:last-child {
-  --purple-ink: #db85ff;
-  --violet-ink: #af8bff;
-  --blue-ink: #55aeff;
-  --cyan-ink: #19eeff;
+  --blue-ink: #358bff;
+  --azure-ink: #0daaff;
+  --cyan-ink: #00e1ff;
+  --ice-ink: #76f2ff;
   animation-delay: 1.03s;
 }
 .name-letter {
