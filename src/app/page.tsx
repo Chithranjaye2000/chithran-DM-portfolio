@@ -44,6 +44,7 @@ import { Monogram, LinkedIn } from "@/components/Marks";
 import { Header, Role, Motion } from "@/components/Motion";
 import Accent from "@/components/Accent";
 import Work from "@/components/Work";
+import CaseStudy from "@/components/CaseStudy";
 import { Technical, Lab } from "@/components/Videos";
 import { Courses, ToolBelt } from "@/components/More";
 import { ContactForm, CopyEmail } from "@/components/Contact";
@@ -87,7 +88,7 @@ function Hero() {
             ))}
           </h1>
           <Role />
-          <p className="intro">{person.intro}</p>
+          <p className="intro">{copy.hero}</p>
           <div className="cta-row flex flex-wrap">
             <a className="cta primary" href="#work">
               Explore My Work <ArrowUpRight size={21} />
@@ -239,6 +240,7 @@ export default function Page() {
             </div>
           </div>
         </section>
+        <CaseStudy />
         <section id="performance" className="block-section">
           <div className="frame center">
             <Title

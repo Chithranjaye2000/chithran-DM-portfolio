@@ -2,6 +2,7 @@
 @source "../";
 @import "./sections.css";
 @import "./media.css";
+@import "./showcase.css";
 
 @font-face {
   font-family: Space;
@@ -139,7 +140,8 @@ svg {
 }
 .navbar nav {
   display: flex;
-  gap: clamp(20px, 2.7vw, 52px);
+  gap: clamp(18px, 2.1vw, 44px);
+  white-space: nowrap;
   margin-left: 4%;
 }
 .navbar nav a {
@@ -368,7 +370,11 @@ h1 {
 .role > span {
   grid-area: 1 / 1;
 }
-/* The accessible title also reserves space for the longest role. */
+.role-width {
+  visibility: hidden;
+  white-space: nowrap;
+  padding-right: 0.35em;
+}
 .role-static {
   opacity: 0;
   user-select: none;
@@ -390,7 +396,7 @@ h1 {
   background: var(--cyan);
   box-shadow: 0 0 8px #00d9ff99;
 }
-.role-typed:is([data-phase="holding"], [data-phase="waiting"]):after {
+.role-typed[data-phase="holding"]:after {
   animation: blink 1.2s step-end infinite;
 }
 @media (prefers-reduced-motion: reduce), (scripting: none) {
@@ -403,11 +409,12 @@ h1 {
   }
 }
 .intro {
+  text-wrap: balance;
   margin-top: clamp(14px, 1.15vw, 24px);
   font-size: clamp(16px, 1.26vw, 22px);
   line-height: 1.68;
   color: #bcbccf;
-  max-width: 26.7em;
+  max-width: min(100%, 30em);
 }
 .cta-row {
   gap: clamp(12px, 1.1vw, 22px);

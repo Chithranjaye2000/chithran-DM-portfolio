@@ -171,9 +171,17 @@ export const categories = {
   L: "Product Launches & Project Showcases",
 };
 export type Category = keyof typeof categories;
-const slt: [string, Category, string, string, string][] = [
+const slt: [
+  id: string,
+  driveId: string,
+  category: Category,
+  title: string,
+  stamp: string,
+  description: string,
+][] = [
   [
     "01",
+    "1GLVhQu2LXeMOxeIOsln7a-JwV8FFAria",
     "E",
     "Digital Platform Division Video",
     "190132",
@@ -181,6 +189,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "02",
+    "1CBWMdQydqqYVNPI-VqQdSp4Fw7h6kTI1",
     "D",
     "Security Attendance Management System",
     "190253",
@@ -188,6 +197,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "03",
+    "1ri1bPaxp5VL753WAmMV0DACTQ2pFApHv",
     "T",
     "SLT Trainee Guidelines Agreement",
     "190651",
@@ -195,6 +205,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "04",
+    "1AKpPthcYLHpL8-50wphTCfZfecnHmbL5",
     "T",
     "TalentHub Onboarding Video for SLT Interns",
     "WhatsApp Image 2026-06-23 at 14.05.21.jpeg",
@@ -202,6 +213,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "05",
+    "1eFYNOtIjvl7mKRxW9oKVREYQwxHYxSax",
     "T",
     "TalentTrail Onboarding Video for SLT Interns",
     "191314",
@@ -209,6 +221,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "06",
+    "1JBcoVInSbe41cS8rjNNkHz9jqBQ-16Ke",
     "E",
     "SLTMobitel TalentHub TalentTrail Capability Video",
     "190725",
@@ -216,6 +229,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "07",
+    "1gjav_jBe0d5VEoV3lEtPnBL_vKLqisMj",
     "E",
     "Smart Employee System – Solution Overview",
     "190815",
@@ -223,6 +237,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "08",
+    "1MHkZ_6OEPIGKe5C_ML8X44YfGYFIL3KP",
     "L",
     "118 Launching Video",
     "190021",
@@ -230,6 +245,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "09",
+    "1HN7Kw1U--M9vIe17hf8_MfgUKUq3FDG1",
     "L",
     "Police Emergency Call Centre Launch 2026",
     "190048",
@@ -237,6 +253,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "10",
+    "1bRhluXONeinfOZzq3oNKG-Y1sv1kbnlg",
     "L",
     "NTMI Smart Appointment Launch",
     "190156",
@@ -244,6 +261,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "11",
+    "1i57jNECUnyhEPpadlTuIJpKr90IkKEub",
     "L",
     "SLT-MOBITEL Internship Management System Official Launch",
     "190215",
@@ -251,6 +269,7 @@ const slt: [string, Category, string, string, string][] = [
   ],
   [
     "12",
+    "1scEy78VG2K7pLq8U8igfOT2E_J778rsu",
     "L",
     "Sri Lanka Police Inventory Management System Launch",
     "190843",
@@ -258,8 +277,10 @@ const slt: [string, Category, string, string, string][] = [
   ],
 ];
 export const projects = slt.map(
-  ([id, category, title, stamp, description]) => ({
+  ([id, driveId, category, title, stamp, description]) => ({
     id,
+    viewUrl: `https://drive.google.com/file/d/${driveId}/view`,
+    previewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
     category,
     title,
     description,

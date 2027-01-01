@@ -110,11 +110,11 @@ export const degree = {
     "Technical Content Creation, Business Analytics, IT Project Management, Web Application Development.",
 };
 export const copy = {
+  hero: "I help brands connect with their audiences through data-driven digital marketing, creative storytelling and AI-powered content.",
   ai: "I explore how artificial intelligence can support creative advertising through visual storytelling, product commercials, character-based content, motion and voice.",
   videos:
     "I create software demonstrations, onboarding walkthroughs, capability videos and product launch videos that transform technical information into clear and engaging visual content.",
-  drive:
-    "All links open the shared Google Drive collection. Choose the matching video inside the folder.",
+  drive: "Select any video to watch it directly or open it in Google Drive.",
   contact:
     "Have a project, creative idea or career opportunity in mind? I’d love to connect and explore how we can work together.",
   tagline: "Digital Marketing · AI Content Creation · Video Production",

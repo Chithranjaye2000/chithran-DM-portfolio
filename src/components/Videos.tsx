@@ -2,9 +2,10 @@
 import { useState, useEffect, useRef } from "react";
 import { ArrowUpRight, Play, Film, FolderOpen } from "lucide-react";
 import { projects, categories, type Category } from "@/data/catalog";
-import { person, external } from "@/data/identity";
+import { external } from "@/data/identity";
 import { clips, media } from "@/data/media";
 import { copy } from "@/data/content";
+import VideoPlayer from "./VideoPlayer";
 import { useStopped } from "./Motion";
 
 function Reel({ clip }: { clip: (typeof clips)[number] }) {
@@ -154,6 +155,12 @@ export function Lab() {
 }
 export function Technical() {
   const [cat, select] = useState<Category | "all">("all");
+  const [selected, setSelected] = useState<number | null>(null);
+  function open(index: number, trigger: HTMLButtonElement) {
+    trigger.focus({ preventScroll: true });
+    document.querySelectorAll("video").forEach((video) => video.pause());
+    setSelected(index);
+  }
   const entries = projects.filter(
     (item) => cat === "all" || cat === item.category,
   );
@@ -192,14 +199,12 @@ export function Technical() {
         {copy.drive}
       </p>
       <div className="video-grid">
-        {entries.map((project) => {
+        {entries.map((project, index) => {
           const thumb = media.technical[project.id];
           return (
-            <a
+            <article
               key={project.id}
               data-project={project.id}
-              href={person.drive}
-              {...external}
               className={
                 "project glass " +
                 (cat === "all" && project.id === "01" ? "featured " : "") +
@@ -207,9 +212,17 @@ export function Technical() {
               }
             >
               {thumb && (
-                <div className="cover">
+                <button
+                  className="cover"
+                  aria-label={"Play " + project.title}
+                  aria-haspopup="dialog"
+                  onClick={(event) => open(index, event.currentTarget)}
+                >
                   <img {...thumb} alt={project.alt} loading="lazy" />
-                </div>
+                  <span className="play">
+                    <Play size={22} fill="currentColor" />
+                  </span>
+                </button>
               )}
               <div className="description">
                 <div className="tag">
@@ -217,14 +230,33 @@ export function Technical() {
                 </div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <span className="inline-link">
-                  View in Google Drive <ArrowUpRight size={17} />
-                </span>
+                <div className="project-actions">
+                  <button
+                    aria-haspopup="dialog"
+                    onClick={(event) => open(index, event.currentTarget)}
+                  >
+                    Watch Video
+                  </button>
+                  <a
+                    className="inline-link"
+                    href={project.viewUrl}
+                    {...external}
+                  >
+                    Open in Google Drive <ArrowUpRight size={17} />
+                  </a>
+                </div>
               </div>
-            </a>
+            </article>
           );
         })}
       </div>
+      {selected !== null && (
+        <VideoPlayer
+          entries={entries}
+          initialIndex={selected}
+          onDismiss={() => setSelected(null)}
+        />
+      )}
     </>
   );
 }

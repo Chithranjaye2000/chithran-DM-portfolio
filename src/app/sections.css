@@ -8,7 +8,7 @@
 footer .frame {
   max-width: 1370px;
 }
-.block-section:nth-of-type(even) {
+.block-section:nth-child(even of :where(section:not(#case-studies))) {
   background: #040408;
 }
 .block-section h2 {

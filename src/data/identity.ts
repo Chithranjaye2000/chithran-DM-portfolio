@@ -5,8 +5,6 @@ export const person = {
   phone: "+94 70 398 8927",
   linkedin: "https://www.linkedin.com/in/chithran-jayathunga/",
   qa: "https://chithran-portfolio.vercel.app/",
-  drive:
-    "https://drive.google.com/drive/folders/1t5QOCI1WDaIEDfz7zkXXqTCxRJIrHK_N?usp=sharing",
   cv: null as string | null,
   title: "Digital Marketer & Content Creator",
   intro:
@@ -24,15 +22,15 @@ export const nav = [
   ["home", "Home"],
   ["about", "About"],
   ["experience", "Experience"],
+  ["case-studies", "Case Studies"],
   ["work", "Work"],
   ["ai-lab", "AI Lab"],
   ["videos", "Videos"],
   ["skills", "Skills"],
 ] as const;
 export const roles = [
-  person.title,
   "Digital Marketer",
-  "Creative Content Creator",
+  "Social Media Marketer",
   "AI Content Creator",
   "Performance Marketer",
   "Video Editor",

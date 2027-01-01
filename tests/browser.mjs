@@ -7,9 +7,12 @@ if (!["127.0.0.1", "localhost"].includes(new URL(base).hostname))
 const sizes = [
   [1440, 900],
   [1920, 1080],
+  [1366, 768],
   [1024, 768],
   [768, 1024],
+  [430, 932],
   [390, 844],
+  [375, 812],
   [320, 700],
 ];
 const folder = "screenshots";
@@ -123,6 +126,7 @@ async function run(name, engine) {
           "#home",
           "#about",
           "#experience",
+          "#case-studies",
           "#work",
           "#ai-lab",
           "#videos",
@@ -144,13 +148,43 @@ async function run(name, engine) {
       assert.ok(Math.abs((await loc("#videos").boundingBox()).y - 85) < 48);
     });
     await page.setViewportSize({ width: 1440, height: 900 });
+    await check("case study", async () => {
+      await loc('nav [href="#case-studies"]').click();
+      await loc('nav [href="#case-studies"][aria-current]').waitFor();
+      const trigger = loc(".case-copy button");
+      await trigger.click();
+      await loc(".portfolio-dialog[open]").waitFor();
+      assert.equal(await loc(".chapter").count(), 10);
+      assert.deepEqual(await loc(".case-results dd").allTextContents(), [
+        "04",
+        "130",
+        "$18.93",
+        "21,227",
+        "15,603",
+        "$0.15",
+      ]);
+      await loc(".case-gallery button").first().click();
+      await loc(".viewer[open]").waitFor();
+      await page.keyboard.press("Escape");
+      await loc(".viewer").waitFor({ state: "detached" });
+      await loc(".portfolio-dialog[open][data-closing=false]").waitFor();
+      await loc(".case-gallery button:focus").waitFor();
+      await page.keyboard.press("Escape");
+      await loc(".portfolio-dialog").waitFor({ state: "detached" });
+      assert.ok(await trigger.evaluate((t) => t === document.activeElement));
+      for (const [i, hash] of ["#work", "#contact"].entries()) {
+        await trigger.click();
+        await loc(".case-body .cta").nth(i).click();
+        await page.waitForURL("**/" + hash);
+      }
+    });
     await check("projects", async () => {
-      const links = await loc(".project").evaluateAll((a) =>
+      const links = await loc(".project a").evaluateAll((a) =>
         a.map((el) => [
           el.target,
           el.rel,
           el.href,
-          el.lastElementChild.innerText.includes("View in Google Drive"),
+          el.innerText.includes("Open in Google Drive"),
         ]),
       );
       assert.equal(links.length, 12);
@@ -159,12 +193,43 @@ async function run(name, engine) {
           (l) =>
             l[0] === "_blank" &&
             l[1] === "noopener noreferrer" &&
-            l[2] ===
-              "https://drive.google.com/drive/folders/1t5QOCI1WDaIEDfz7zkXXqTCxRJIrHK_N?usp=sharing" &&
+            /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/.test(
+              l[2],
+            ) &&
             l[3],
         ),
       );
+      assert.equal(new Set(links.map((l) => l[2])).size, 12);
+      assert.equal(await loc("iframe").count(), 0);
+      // Isolate UI behavior from Drive availability in the regression suite.
+      await page.route("https://drive.google.com/file/**", (r) =>
+        r.fulfill({ contentType: "text/html", body: "Preview fixture" }),
+      );
       assert.equal(await loc(".project.featured").count(), 1);
+      const preview = loc(".drive-stage iframe");
+      const verify = async (index) => {
+        const url = links[index][2];
+        await loc(
+          'iframe[src="' + url.replace("/view", "/preview") + '"]',
+        ).waitFor();
+        assert.equal(await loc(".dialog-bar a").getAttribute("href"), url);
+        assert.equal(await preview.count(), 1);
+      };
+      await loc(".cover").first().click();
+      for (let i = 0; i < 12; i++) {
+        if (i) await loc('[aria-label="Next video"]').click();
+        await verify(i);
+      }
+      await loc('[aria-label="Previous video"]').click();
+      await verify(10);
+      await loc('[aria-label="Close dialog"]').click();
+      await preview.waitFor({ state: "detached" });
+      await loc(".portfolio-dialog").waitFor({ state: "detached" });
+      assert.ok(
+        await loc(".cover")
+          .first()
+          .evaluate((t) => t === document.activeElement),
+      );
       for (const [i, count] of [
         [1, 1],
         [2, 3],
@@ -175,6 +240,17 @@ async function run(name, engine) {
         await loc("#videos .filters button").nth(i).click();
         await pause(100);
         assert.equal(await loc(".project").count(), count);
+        if (i === 2) {
+          await loc(".project-actions button").last().click();
+          await verify(4);
+          await loc(".dialog-bar button").focus();
+          await page.keyboard.press("ArrowRight");
+          await verify(2);
+          await page.keyboard.press("ArrowLeft");
+          await verify(4);
+          await page.keyboard.press("Escape");
+          await preview.waitFor({ state: "detached" });
+        }
         assert.equal(
           await loc(".meta span:last-child").textContent(),
           count + " video" + (count === 1 ? "" : "s"),
@@ -335,14 +411,16 @@ async function run(name, engine) {
         await page.waitForSelector(".swiper-initialized");
         await page.waitForFunction(
           () =>
-            document.querySelector(".role [aria-hidden]").textContent ===
+            document.querySelector(".role-typed").textContent ===
             "Digital Marketer",
           undefined,
           { timeout: 8500 },
         );
         log("WebGL scene", await loc(".accent canvas").count());
-        await loc(".role [aria-hidden]").evaluate((el) =>
-          Promise.all(el.getAnimations().map((animation) => animation.finished)),
+        await loc(".role-typed").evaluate((el) =>
+          Promise.all(
+            el.getAnimations().map((animation) => animation.finished),
+          ),
         );
         await page.screenshot({ path: folder + "/webgl.png" });
         await loc(".motion-toggle").click();

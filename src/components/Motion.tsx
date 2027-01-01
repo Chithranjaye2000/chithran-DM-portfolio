@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect, useSyncExternalStore } from "react";
 import { ArrowUpRight, Menu, X, Pause, Play } from "lucide-react";
-import { nav, person, roles } from "@/data/identity";
+import { nav, roles } from "@/data/identity";
 import { Monogram } from "./Marks";
 
 const signal = "portfolio-motion";
@@ -61,7 +61,7 @@ export function Header() {
       setActive(
         (
           {
-            performance: "experience",
+            performance: "case-studies",
             tools: "skills",
             education: "skills",
           } as Record<string, string>
@@ -134,7 +134,8 @@ export function Header() {
     </header>
   );
 }
-const delays = { typing: 78, holding: 2000, deleting: 36, waiting: 350 };
+const longestRole = roles.reduce((a, b) => (a.length > b.length ? a : b));
+const delays = { typing: 78, holding: 2500, deleting: 40 };
 type Typewriter = {
   index: number;
   length: number;
@@ -142,7 +143,7 @@ type Typewriter = {
 };
 
 function advanceRole({ index, length, phase }: Typewriter): Typewriter {
-  if (phase === "waiting") {
+  if (phase === "deleting" && length === 1) {
     return { index: (index + 1) % roles.length, length: 1, phase: "typing" };
   }
   if (phase === "typing") {
@@ -152,11 +153,10 @@ function advanceRole({ index, length, phase }: Typewriter): Typewriter {
       phase: length + 1 === roles[index].length ? "holding" : "typing",
     };
   }
-  // The first deletion ends the hold. The last one starts the blank pause.
   return {
     index,
     length: length - 1,
-    phase: length === 1 ? "waiting" : "deleting",
+    phase: "deleting",
   };
 }
 
@@ -164,9 +164,9 @@ export function Role() {
   const stopped = useStopped(),
     { ref, visible } = useInView<HTMLParagraphElement>("#home");
   const [step, setStep] = useState<Typewriter>({
-    index: roles.indexOf("Digital Marketer"),
-    length: 0,
-    phase: "typing",
+    index: 0,
+    length: roles[0].length,
+    phase: "holding",
   });
   const remaining = useRef<number | null>(null);
   useEffect(() => {
@@ -186,9 +186,12 @@ export function Role() {
   }, [step, stopped, visible]);
   return (
     <p ref={ref} className="role">
-      <span className="role-static">{person.title}</span>
+      <span className="role-static">{roles[0]}</span>
       <span className="role-typed" data-phase={step.phase} aria-hidden>
         {roles[step.index].slice(0, step.length)}
+      </span>
+      <span className="role-width" aria-hidden>
+        {longestRole}
       </span>
     </p>
   );
@@ -243,17 +246,15 @@ export function Motion() {
         if (disposed) return;
         gsap.registerPlugin(ScrollTrigger);
         const ctx = gsap.context(() => {
-          document
-            .querySelectorAll("h2,.job")
-            .forEach((el) =>
-              gsap.from(el, {
-                y: 25,
-                opacity: 0.48,
-                duration: 0.7,
-                ease: "power3.out",
-                scrollTrigger: { trigger: el, start: "top 94%", once: true },
-              }),
-            );
+          document.querySelectorAll("h2,.job").forEach((el) =>
+            gsap.from(el, {
+              y: 25,
+              opacity: 0.48,
+              duration: 0.7,
+              ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 94%", once: true },
+            }),
+          );
           gsap.from(".spine", {
             scaleY: 0,
             transformOrigin: "top",
