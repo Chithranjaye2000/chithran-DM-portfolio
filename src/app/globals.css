@@ -515,7 +515,7 @@ h1 {
 }
 .portrait {
   position: absolute;
-  bottom: 10.5%;
+  bottom: 16%;
   left: 74%;
   height: 64%;
   aspect-ratio: 663/976;
@@ -847,7 +847,7 @@ h1 {
   .portrait {
     height: 58.5%;
     left: 75.5%;
-    bottom: 13%;
+    bottom: 18%;
   }
   .video-badge {
     right: 5%;
@@ -1007,7 +1007,7 @@ h1 {
   }
   .portrait {
     left: 48%;
-    bottom: 2%;
+    bottom: 6%;
     height: 92%;
   }
   .aura {
